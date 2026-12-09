@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preethi Basani · Condensed Matter Theory</title>
+<meta name="description" content="Preethi Basani, PhD candidate in condensed matter theory at the University of Illinois Urbana-Champaign. Anyon dynamics, topological phases, quantum geometry, quantum information.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B01C45'/%3E%3Cpath d='M6 22c3 0 3-12 5-12s2 12 5 12' fill='none' stroke='white' stroke-width='2.2'/%3E%3Cpath d='M16 22c3 0 3-12 5-12s2 12 5 12' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --magenta: #B01C45;
+    --hot: #D6336C;
+    --deep: #5A0F2A;
+    --ink: #3A0E1F;
+    --mute: #8A4A62;
+    --blush: #F9E3EA;
+    --line: #F0CFDA;
+    --side: 310px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--magenta); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--deep); }
+
+  /* ---------- sidebar ---------- */
+  aside {
+    position: fixed; inset: 0 auto 0 0; width: var(--side);
+    background: var(--magenta); color: #fff;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 48px 28px 32px; text-align: center; overflow-y: auto;
+  }
+  aside .art { width: 210px; height: auto; margin-bottom: 18px; }
+  aside h1 { font-size: 1.7rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.01em; }
+  aside .tag { color: var(--blush); font-size: .84rem; line-height: 1.5; margin: 0 0 28px; white-space: nowrap; }
+  aside .resume {
+    display: inline-block; margin: -10px 0 26px; padding: 7px 20px; border-radius: 999px;
+    background: #fff; color: var(--magenta); font-weight: 700; font-size: .92rem; text-decoration: none;
+  }
+  aside .resume:hover { background: var(--blush); color: var(--deep); }
+  aside nav { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  aside nav a {
+    color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 8px;
+    font-weight: 600; font-size: .98rem;
+  }
+  aside nav a:hover, aside nav a.on { background: rgba(255,255,255,.16); }
+  aside .links { margin-top: auto; padding-top: 28px; display: flex; gap: 14px; justify-content: center; }
+  aside .links a { color: #fff; opacity: .9; }
+  aside .links a:hover { opacity: 1; }
+  aside .links svg { width: 22px; height: 22px; display: block; }
+
+  /* ---------- main ---------- */
+  main { margin-left: var(--side); max-width: 980px; padding: 56px 64px 80px; }
+  section { padding: 28px 0 36px; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+  section:last-of-type { border-bottom: 0; }
+  h2 {
+    font-size: 1.05rem; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--magenta); margin: 0 0 18px;
+  }
+  h3 { font-size: 1.15rem; margin: 0 0 4px; color: var(--deep); }
+  .lede { font-size: 1.22rem; color: var(--deep); margin: 0 0 14px; }
+  .muted { color: var(--mute); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pill {
+    background: var(--blush); color: var(--deep); border-radius: 999px;
+    padding: 4px 14px; font-size: .9rem; font-weight: 600;
+  }
+
+  .news { list-style: none; padding: 0; margin: 0; }
+  .news li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 6px 0; }
+  .news .when { color: var(--mute); font-weight: 600; font-size: .92rem; padding-top: 2px; }
+
+  .feature {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center;
+    margin-bottom: 30px;
+  }
+  .feature img { width: 100%; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+  figure { margin: 0; }
+  figcaption { font-size: .85rem; color: var(--mute); margin-top: 6px; line-height: 1.45; }
+  .wide { margin: 8px 0 30px; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; background: #fff; }
+  .card .kicker { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--hot); font-weight: 700; }
+  .card p { margin: 8px 0 0; }
+
+  .pub { border-left: 4px solid var(--magenta); padding: 4px 0 4px 18px; }
+  .pub .title { font-weight: 700; color: var(--deep); font-size: 1.08rem; }
+  .btn {
+    display: inline-block; margin-top: 10px; margin-right: 8px; padding: 6px 16px; border-radius: 999px;
+    background: var(--magenta); color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem;
+  }
+  .btn:hover { background: var(--deep); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--magenta); border: 1.5px solid var(--magenta); }
+  .btn.ghost:hover { background: var(--blush); color: var(--deep); }
+
+  .item { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; margin-bottom: 22px; }
+  .item .where { color: var(--mute); }
+  .item .date { color: var(--mute); font-size: .92rem; font-weight: 600; text-align: right; white-space: nowrap; }
+  .item p { grid-column: 1 / -1; margin: 6px 0 0; }
+
+  .skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; }
+  .skills dt { font-weight: 700; color: var(--deep); }
+  .skills dd { margin: 0; }
+
+  footer { margin-left: var(--side); padding: 24px 64px 40px; color: var(--mute); font-size: .85rem; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 900px) {
+    aside { position: static; width: auto; padding: 36px 24px 24px; }
+    aside .art { width: 180px; }
+    aside nav { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    aside .links { margin-top: 18px; padding-top: 0; }
+    main { margin-left: 0; padding: 24px 22px 48px; }
+    footer { margin-left: 0; padding: 20px 22px 32px; }
+    .feature, .cards { grid-template-columns: 1fr; }
+    .news li { grid-template-columns: 1fr; gap: 0; }
+    .item { grid-template-columns: 1fr; }
+    .item .date { text-align: left; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <!-- two coherent-state bumps exchanging on the plane, same motif as the business card -->
+  <svg class="art" viewBox="0 0 260 175" role="img" aria-label="Two anyons exchanging in a magnetic field, picking up the phase e to the i pi nu">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#fff"/>
+      </marker>
+      <marker id="bh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="#fff"/>
+      </marker>
+      <linearGradient id="bump" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset="1" stop-color="#fff" stop-opacity=".55"/>
+      </linearGradient>
+    </defs>
+    <!-- B field -->
+    <line x1="22" y1="44" x2="22" y2="8" stroke="#fff" stroke-width="3" marker-end="url(#bh)"/>
+    <text x="32" y="30" fill="#fff" font-weight="700" font-size="16" font-family="Arial, sans-serif">B</text>
+    <!-- tilted plane -->
+    <path d="M30 160 L75 62 L240 62 L195 160 Z" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- bumps -->
+    <path d="M58 118 C72 118 74 70 81 70 C88 70 90 118 104 118 Z" fill="url(#bump)"/>
+    <path d="M166 118 C180 118 182 70 189 70 C196 70 198 118 212 118 Z" fill="url(#bump)"/>
+    <!-- exchange arrows -->
+    <path d="M168 98 A 44 17 0 0 0 102 98" fill="none" stroke="#fff" stroke-width="3" marker-end="url(#ah)"/>
+    <path d="M100 124 A 44 17 0 0 0 166 124" fill="none" stroke="#fff" stroke-width="3" marker-end="url(#ah)"/>
+    <!-- phase -->
+    <text x="135" y="117" text-anchor="middle" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="19">e<tspan dy="-8" font-size="12">iπν</tspan></text>
+  </svg>
+
+  <h1>Preethi Basani</h1>
+  <p class="tag">PhD Candidate · Condensed Matter Theory<br>University of Illinois Urbana-Champaign</p>
+  <a class="resume" href="https://preethibasani.github.io/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="links">
+    <a href="mailto:pbasani2@illinois.edu" aria-label="Email" title="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/preethi-reddy-bas" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+    </a>
+  </div>
+</aside>
+
+<main>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I'm a PhD candidate in condensed matter theory at the University of Illinois Urbana-Champaign, expecting to finish in 2028. I work on analytic many-body theory: exactly solvable descriptions of anyon dynamics and fractional statistics, the quantum geometry of quantum Hall ground states, superradiance in both quantum optics and gravity, and Bose–Einstein condensate shells in strong gravitational fields. Anyons are the building blocks of topological quantum computing, and much of my research asks how they could be controlled and read out in real devices.</p>
+    <p>Before Illinois, I studied physics at Boston University (BA, cum laude). There I worked on entanglement in anisotropic spin systems and on the evolutionary dynamics of cancer cell populations.</p>
+    <div class="pill-row">
+      <span class="pill">Topological Phases</span>
+      <span class="pill">Anyon Dynamics</span>
+      <span class="pill">Quantum Geometry</span>
+      <span class="pill">Quantum Information</span>
+      <span class="pill">Gravitation</span>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <h2>Highlights</h2>
+    <ul class="news">
+      <li><span class="when">Dec 2026</span><span>Presented a poster, <em>Dynamics of quantum Hall bulk anyons: braiding, interference, and quantum operations</em>, at the <strong>Q2B × Chicago Quantum Summit</strong>.</span></li>
+      <li><span class="when">Sep 2025</span><span>Preprint posted: <a href="https://arxiv.org/abs/2509.15488">Symmetries and dynamics of quantum Hall bulk anyons in quadratic potentials</a> (arXiv:2509.15488).</span></li>
+    </ul>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+
+    <div class="cards">
+      <div class="card">
+        <div class="kicker">Ongoing</div>
+        <h3>Anyon dynamics and fractional statistics</h3>
+        <p>I develop exactly solvable models of how anyons in the fractional quantum Hall bulk move, braid and interfere, and of how their fractional statistics show up in measurable dynamics.</p>
+        <p><a href="https://arxiv.org/abs/2509.15488">Read the preprint: arXiv:2509.15488 &rarr;</a></p>
+      </div>
+      <div class="card">
+        <div class="kicker">Ongoing</div>
+        <h3>Quantum geometry of quantum Hall states</h3>
+        <p>I'm characterizing the geometry of many-body ground states through the Berry curvature and the quantum metric. These quantities describe how a quantum state changes as you vary its parameters.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Ongoing</div>
+        <h3>Superradiance in optics and gravity</h3>
+        <p>Superradiance shows up in two very different places: in quantum optics, where many emitters radiate together far faster than any one alone, and in gravity, where rotating black holes can amplify waves that scatter off them. I'm developing statistical and information-theoretic descriptions of superradiance at this interface of quantum optics and gravity.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Ongoing</div>
+        <h3>BEC shells in strong gravity</h3>
+        <p>Bose–Einstein condensates confined to thin shells, placed in strong gravitational fields. This project brings together cold-atom physics and general relativity, asking how curved spacetime shapes a quantum condensate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub">
+      <div class="title">Symmetries and dynamics of quantum Hall bulk anyons in quadratic potentials</div>
+      <div><strong>P. Basani</strong>, V. Subramanyan, and S. Vishveshwara, arXiv:2509.15488 (2025). In preparation for journal submission.</div>
+      <a class="btn" href="https://arxiv.org/abs/2509.15488">arXiv</a>
+      <a class="btn ghost" href="https://arxiv.org/pdf/2509.15488">PDF</a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div><h3>Graduate Research Assistant</h3><span class="where">University of Illinois Urbana-Champaign</span></div>
+      <div class="date">Sep 2022 – present</div>
+      <p>Theory of anyon dynamics and fractional statistics in the fractional quantum Hall effect, quantum geometry of many-body states, superradiance in quantum optics and gravity, and Bose–Einstein condensate shells in strong gravitational fields.</p>
+    </div>
+
+    <div class="item">
+      <div><h3>Teaching Assistant, Graduate Statistical Mechanics</h3><span class="where">University of Illinois Urbana-Champaign</span></div>
+      <div class="date">2024</div>
+      <p>Led weekly problem sessions and office hours. Wrote extra problem sets on stochastic processes and thermodynamic fluctuations.</p>
+    </div>
+
+    <div class="item">
+      <div><h3>Senior Thesis: Entanglement Entropy in Anisotropic Spin Systems</h3><span class="where">Boston University</span></div>
+      <div class="date">May 2020 – May 2022</div>
+      <p>Studied entanglement entropy in anisotropic quantum spin systems. Developed new approximations to adiabatic gauge potentials for general Hamiltonians, which describe how many-body eigenstates change as parameters vary.</p>
+    </div>
+
+    <div class="item">
+      <div><h3>Undergraduate Research Assistant: Evolutionary Dynamics of Cancer</h3><span class="where">Boston University</span></div>
+      <div class="date">May 2019 – Sep 2020</div>
+      <p>Stochastic models of evolutionary dynamics in epithelial cancer cell populations, using logistic regression to classify evolutionary patterns across simulations.</p>
+    </div>
+
+    <div class="item">
+      <div><h3>Data Analyst, Physics Scheduling Optimization Working Group</h3><span class="where">Boston University</span></div>
+      <div class="date">2018 – 2020</div>
+      <p>Automated TA scheduling for the physics department by framing it as a graph optimization problem, balancing hard and soft preferences across inconsistent data sources.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="item">
+      <div><h3>PhD, Physics (Condensed Matter Theory)</h3><span class="where">University of Illinois Urbana-Champaign</span></div>
+      <div class="date">2022 – 2028 (expected)</div>
+      <p class="muted">Graduate coursework: Statistical Mechanics · Computational Physics · Machine Learning for Physicists · Advanced PDEs · Linear Algebra</p>
+    </div>
+    <div class="item">
+      <div><h3>BA, Physics, Cum Laude</h3><span class="where">Boston University</span></div>
+      <div class="date">2018 – 2022</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Physics</dt><dd>Quantum many-body theory, fractional quantum Hall effect, anyons and fractional statistics, topological phases of matter, Berry phase and quantum geometry, entanglement, quantum optics and superradiance, general relativity and strong gravitational fields, Bose–Einstein condensates, statistical mechanics</dd>
+      <dt>Mathematical methods</dt><dd>Lie algebras and coherent states, group theory, linear algebra, partial differential equations, stochastic processes</dd>
+      <dt>Computational</dt><dd>Mathematica, Python, Julia, C++, Monte Carlo methods</dd>
+      <dt>Data analysis</dt><dd>Linear and logistic regression, time-series analysis, statistical modeling</dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <dl class="skills">
+      <dt>Email</dt><dd><a href="mailto:pbasani2@illinois.edu">pbasani2@illinois.edu</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/preethi-reddy-bas">linkedin.com/in/preethi-reddy-bas</a></dd>
+      <dt>Mailing address</dt><dd>Department of Physics<br>Loomis Laboratory of Physics<br>University of Illinois Urbana-Champaign<br>1110 West Green Street<br>Urbana, IL 61801-3003</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer>© 2026 Preethi Basani · Department of Physics, University of Illinois Urbana-Champaign</footer>
+
+<script>
+  // always open at the top (menu), never jump to a saved position or #section
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+  window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+  // menu links scroll to the section without adding #section to the address
+  document.querySelectorAll('aside nav a').forEach(a => a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  }));
+  // highlight the current section in the sidebar
+  const links = [...document.querySelectorAll('aside nav a')];
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(s => obs.observe(s));
+</script>
+<script data-goatcounter="https://prebas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
